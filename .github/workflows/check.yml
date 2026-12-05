@@ -1,0 +1,23 @@
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Scripts parse
+        run: |
+          python3 -m py_compile skills/instagram-reel/scripts/transcribe.py
+          for f in skills/instagram-reel/template/*.mjs; do node --check "$f"; done
+          for f in skills/instagram-reel/template/src/*.js; do node --input-type=module --check < "$f"; done
+          python3 -c "import json;json.load(open('.claude-plugin/marketplace.json'));json.load(open('skills/instagram-reel/template/src/sfx.json'))"
+      - name: Skill has a name and description
+        run: head -12 skills/instagram-reel/SKILL.md | grep -q '^name: instagram-reel' && grep -q '^description:' skills/instagram-reel/SKILL.md

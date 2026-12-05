@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><title>reel</title><link rel="icon" href="data:,">
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<style>
+@font-face{font-family:Inter;src:url(/node_modules/@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Mono;src:url(/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2) format('woff2');font-weight:100 800}
+:root{--ink:#111;--blue:#2563eb;--spark:#ec6f3c;--mut:#6b7280;--line:#e7e9ef;--red:#ef3e2e;--pale:#eaf0fe}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#fdfdfd}
+body{font-family:Inter,sans-serif;color:var(--ink);font-optical-sizing:auto;-webkit-font-smoothing:antialiased;letter-spacing:-.015em}
+#app{position:absolute;inset:0;overflow:hidden;background:#fdfdfd}
+.dots{position:absolute;inset:-60px;background-image:radial-gradient(circle,#d9dee8 1.7px,transparent 2.2px);background-size:40px 40px}
+.glow{position:absolute;left:-200px;top:300px;width:1480px;height:1300px;background:radial-gradient(closest-side,rgba(37,99,235,.075),transparent)}
+#blue{position:absolute;inset:0;background:radial-gradient(1200px 1200px at 50% 48%,#3b78ff,#2563eb 55%,#1a4fd0);}
+#blue .dots{background-image:radial-gradient(circle,rgba(255,255,255,.2) 1.7px,transparent 2.2px)}
+.a{position:absolute;left:0;top:0;transform-origin:50% 50%;will-change:transform}
+.scene{position:absolute;inset:0;perspective:2000px;visibility:hidden}
+#gl{position:absolute;inset:0;pointer-events:none}
+/* headline */
+.h{position:absolute;left:0;width:1080px;text-align:center;font-weight:800;font-size:100px;line-height:1.08;letter-spacing:-.05em;visibility:hidden}
+.h .l{display:block;white-space:nowrap}
+.h .w{display:inline-block;margin:0 .115em;position:relative}
+.h .b{color:var(--blue)} .h .r{color:var(--red)} .h.inv{color:#fff} .h.inv .b{color:#fff}
+.h .box{padding:0 .14em;color:var(--blue)}
+.h .bx{position:absolute;inset:-.02em -.06em -.04em;border:4px solid var(--blue);border-radius:14px;transform-origin:0 50%}
+.h .strike{position:absolute;left:-.05em;right:-.05em;top:56%;height:12px;border-radius:6px;background:var(--red);transform-origin:0 50%}
+/* cards */
+.card{background:#fff;border-radius:40px;box-shadow:0 0 0 1.5px rgba(17,24,39,.05),0 2px 4px rgba(17,24,39,.04),0 18px 36px -10px rgba(17,24,39,.12),0 60px 90px -30px rgba(17,24,39,.18)}
+.mono{font-family:Mono,monospace;letter-spacing:-.03em}
+.ic{display:flex;align-items:center;justify-content:center;border-radius:20px;color:#fff;background:linear-gradient(160deg,#4a82f7,#2563eb 60%,#1d52cf);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 8px 18px -6px rgba(37,99,235,.55)}
+.ic svg{width:56%;height:56%;stroke-width:2.1}
+.ic.k{background:linear-gradient(160deg,#3a3d45,#16181d);box-shadow:inset 0 2px 0 rgba(255,255,255,.2),0 8px 18px -6px rgba(0,0,0,.45)}
+.ic.o{background:linear-gradient(160deg,#f7925f,#ec6f3c 60%,#d95a27);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 8px 18px -6px rgba(236,111,60,.55)}
+.chip{display:inline-flex;align-items:center;gap:12px;border-radius:99px;padding:12px 26px;font-weight:650;font-size:30px;background:var(--pale);color:var(--blue);white-space:nowrap}
+.chip.g{background:#f1f2f5;color:#444a55}.chip.k{background:#16181d;color:#fff}.chip.s{background:var(--blue);color:#fff}
+.chip.r{background:#fdeae7;color:var(--red)} .chip svg{width:30px;height:30px;stroke-width:2.6}
+.tile{width:290px;height:290px;border-radius:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px}
+.tile .ic{width:128px;height:128px;border-radius:36px}
+.tile .n{font-size:27px;font-weight:600;white-space:nowrap;color:#2a2e36}
+.hd{display:flex;align-items:center;gap:20px;font-size:34px;font-weight:650}.hd .ic{width:66px;height:66px}
+.hd .sp{flex:1}
+.sh{border-radius:50%;background:radial-gradient(closest-side,rgba(17,24,39,.3),transparent)}
+</style></head><body><div id="app">
+<div class="dots" id="bgdots"></div><div class="glow" id="glow"></div>
+<div id="blue"><div class="dots"></div></div>
+<div id="stage"></div><canvas id="gl" width="1080" height="1920"></canvas><div id="front"></div><div id="heads"></div>
+</div><script type="module" src="/src/main.js"></script></body></html>

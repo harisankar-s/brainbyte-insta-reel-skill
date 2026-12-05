@@ -1,0 +1,90 @@
+# BrainByte Insta Reel Skill
+
+**Give Claude a voiceover. Get back an animated vertical reel for Instagram, YouTube Shorts or TikTok.** Every spoken word appears
+on screen as it is said, each line gets its own animated card or 3D object, and every move has a sound effect. It's all made from code,
+so nothing is hand-edited and nothing needs a video editor.
+
+![Frames from a reel made with this skill](examples/preview.png)
+
+[Watch the example reel](examples/brainbyte-youtube-reel.mp4) (50 s, the launch reel for
+[BrainByte YouTube](https://github.com/harisankar-s/brainbyte-youtube)).
+
+## What you get
+
+| You give it | You get |
+|---|---|
+| A voiceover (`.mp3`, `.wav`, a phone recording) | `reel.mp4`, 1080x1920, 30 fps, with your voice and sound effects mixed in |
+| The script you read, if you have it | Names and numbers spelled right on screen |
+| Screenshots or pictures, if you want them | Shown inside animated cards |
+| A comment keyword and your handle | The "Comment KEYWORD" end card, with the DM you'll send |
+
+Before any animation is built, Claude shows you a beat sheet: each line, the words in blue, and what moves on screen. You agree on it
+first, then it gets animated.
+
+## The style
+
+- **The headline is the caption.** Words fade in from a blur at the moment they're spoken. Key words turn blue, names get a box drawn
+  round them, and mistakes or "um"s get struck through in red.
+- **Each line is acted out.** "Like buying Bitcoin in 2010" flips a 3D coin and rolls the year back. "Cuts the silences" cuts a live
+  waveform.
+- **No hard cuts.** Cards spring in with a tilt and blur away, and objects move or change shape into the next scene.
+- **One big moment.** The screen wipes to blue for the most surprising number, and a bar climbs past the others.
+- **Sound on every move.** Whooshes, pops, ticks, thuds and dings, all made by code, so there's nothing to license.
+
+The full rules (colours, sizes, timings) are in [style.md](skills/instagram-reel/references/style.md).
+
+## Install
+
+In [Claude Code](https://code.claude.com/docs), run these one at a time:
+
+```
+/plugin marketplace add harisankar-s/brainbyte-insta-reel-skill
+```
+
+```
+/plugin install brainbyte-insta-reel-skill@brainbyte-insta-reel-skill
+```
+
+Then start a new session and ask in plain words.
+
+<details>
+<summary><b>Installing by hand</b></summary>
+
+Copy `skills/instagram-reel` into `~/.claude/skills/`. Claude finds it in your next session.
+
+</details>
+
+## Try saying
+
+- "Make a reel from voice.mp3. Here's the script I read."
+- "Animate this voiceover. Comment keyword is GUIDE, my handle is @me."
+- "Turn this script into a Short like my last reel."
+
+## What you need
+
+- [Claude Code](https://code.claude.com/docs)
+- Node.js 18 or newer, `ffmpeg`, and Google Chrome (or Chromium) to draw the frames
+- Python 3 with `faster-whisper` to get word timings from your voice. Claude asks before installing it, and puts it in a
+  separate environment inside the reel's folder. If you already have word timings from Whisper or ElevenLabs, you don't need it.
+
+A 50-second reel takes a few minutes to render on a recent Mac.
+
+## Questions
+
+**Can I change the colours or font?** Yes. Tell Claude, or edit the tokens at the top of `template/src/index.html`. The motion is
+the same whatever the colours.
+
+**Does it work without a voiceover?** It needs a recording, because everything is timed to the voice. Record yourself on your phone,
+or use a text-to-speech tool you already have.
+
+**Is anything uploaded?** No. Transcribing and rendering both run on your computer. Claude reads what you give it, as it does in any chat.
+
+**Does it post for me?** No. You get an MP4 and a cover image, and you post them yourself.
+
+## Help it get better
+
+If it saved you an afternoon of editing, **a star helps other people find it.** Something broke, or a frame looks wrong?
+[Open an issue](https://github.com/harisankar-s/brainbyte-insta-reel-skill/issues) and attach the contact sheet.
+
+Made by [Harisankar Sivankutty](https://harisankarsivankutty.in). [MIT licence](LICENSE). Not made or endorsed by Anthropic,
+Instagram, YouTube or TikTok.

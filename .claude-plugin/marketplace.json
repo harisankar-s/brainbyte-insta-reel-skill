@@ -1,0 +1,22 @@
+{
+  "name": "brainbyte-insta-reel-skill",
+  "owner": {
+    "name": "Harisankar Sivankutty",
+    "url": "https://harisankarsivankutty.in"
+  },
+  "metadata": {
+    "description": "A Claude skill that turns a voiceover into an animated Instagram Reel, made from code."
+  },
+  "plugins": [
+    {
+      "name": "brainbyte-insta-reel-skill",
+      "description": "For people who post Reels, Shorts and TikToks: give it a voiceover and get a motion-graphics reel with animated captions, cards, 3D objects and sound effects.",
+      "source": "./",
+      "strict": false,
+      "version": "0.1.0",
+      "skills": [
+        "./skills/instagram-reel"
+      ]
+    }
+  ]
+}
