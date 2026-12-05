@@ -60,6 +60,28 @@ Copy `skills/instagram-reel` into `~/.claude/skills/`. Claude finds it in your n
 - "Animate this voiceover. Comment keyword is GUIDE, my handle is @me."
 - "Turn this script into a Short like my last reel."
 
+## Autopilot
+
+The skill stops in three places: to ask for your keyword and handle, to ask before installing anything, and to show you the beat sheet.
+Answer all three in your first message and it goes straight through to `reel.mp4`. In Claude Code, switch the permission mode to
+**Auto** as well, so Claude doesn't ask before each command.
+
+1. Make a folder with `voice.mp3` in it, plus `script.txt` and any pictures if you have them.
+2. Open Claude Code in that folder and send one message:
+
+```
+/instagram-reel Make a reel from voice.mp3 on autopilot.
+Script: script.txt. Pictures: the images in this folder.
+Comment keyword: GUIDE. Handle: @yourhandle. I send them: the free guide.
+You can install faster-whisper if needed.
+Don't stop to show me the beat sheet. Pick the beats yourself, check the stills,
+and render the final reel.mp4 and cover.png.
+```
+
+Come back in 10 to 15 minutes. To change something afterwards, just ask, for example "make line 3 bigger".
+
+The beat sheet is where you shape the reel, so for your first few reels let it show you the plan. Use autopilot once you trust the style.
+
 ## What you need
 
 - [Claude Code](https://code.claude.com/docs)
