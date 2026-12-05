@@ -20,4 +20,6 @@ jobs:
           for f in skills/instagram-reel/template/src/*.js; do node --input-type=module --check < "$f"; done
           python3 -c "import json;json.load(open('.claude-plugin/marketplace.json'));json.load(open('skills/instagram-reel/template/src/sfx.json'))"
       - name: Skill has a name and description
-        run: head -12 skills/instagram-reel/SKILL.md | grep -q '^name: instagram-reel' && grep -q '^description:' skills/instagram-reel/SKILL.md
+        run: |
+          head -12 skills/instagram-reel/SKILL.md | grep -q '^name: instagram-reel'
+          grep -q '^description:' skills/instagram-reel/SKILL.md
