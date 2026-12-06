@@ -1,10 +1,16 @@
 #!/bin/bash
-# new-reel.sh <folder>   copy the reel template into <folder> and install its packages
+# new-reel.sh <folder> [light|dark]   copy the reel template into <folder>, set its look, and install its packages
+#   light  white background, royal blue accents (the original look)
+#   dark   night studio: ink stage, Claude-orange and violet light, glass cards, floor grid
+# Switch later by changing data-theme on the <html> tag in <folder>/src/index.html.
 set -e
-[ -z "$1" ] && { echo "usage: new-reel.sh <folder>"; exit 1; }
+[ -z "$1" ] && { echo "usage: new-reel.sh <folder> [light|dark]"; exit 1; }
+LOOK="${2:-light}"
+case "$LOOK" in light|dark) ;; *) echo "look must be light or dark, not '$LOOK'"; exit 1;; esac
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
 [ -e "$1/src/main.js" ] && { echo "$1 already has a reel in it"; exit 1; }
 mkdir -p "$1"
 cp -R "$HERE/template/." "$1/"
+sed -i.bak "s/<html data-theme=\"[a-z]*\">/<html data-theme=\"$LOOK\">/" "$1/src/index.html" && rm -f "$1/src/index.html.bak"
 cd "$1" && npm install --silent --no-audit --no-fund
-echo "Reel project ready in $1. Next: put the voiceover at $1/audio/voice.mp3"
+echo "Reel project ready in $1 ($LOOK look). Next: put the voiceover at $1/audio/voice.mp3"

@@ -1,46 +1,108 @@
-<!doctype html><html><head><meta charset="utf-8"><title>reel</title><link rel="icon" href="data:,">
+<!doctype html>
+<!-- The look is set on the html tag below: light (white, royal blue) or dark (night studio: Claude orange + violet light). new-reel.sh sets it. -->
+<html data-theme="light"><head><meta charset="utf-8"><title>reel</title><link rel="icon" href="data:,">
 <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
 <style>
 @font-face{font-family:Inter;src:url(/node_modules/@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2) format('woff2');font-weight:100 900}
 @font-face{font-family:Mono;src:url(/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2) format('woff2');font-weight:100 800}
-:root{--ink:#111;--blue:#2563eb;--spark:#ec6f3c;--mut:#6b7280;--line:#e7e9ef;--red:#ef3e2e;--pale:#eaf0fe}
+/* ---------- tokens ---------- */
+[data-theme=light]{--bg:#fdfdfd;--ink:#111;--acc:#2563eb;--blue:#2563eb;--spark:#ec6f3c;--mut:#6b7280;--line:#e7e9ef;--red:#ef3e2e;--pale:#eaf0fe;--chip:#2563eb;
+  --pic:linear-gradient(135deg,#dbe6ff,#f4f7ff);--hero:linear-gradient(160deg,#3b78ff,#2563eb 60%,#1c50ce);--hero-sh:0 50px 80px -30px rgba(37,99,235,.7)}
+[data-theme=dark]{--bg:#07070b;--ink:#f5f4f8;--acc:#ff7a45;--blue:#ff7a45;--spark:#ff7a45;--mut:#9a98a8;--line:rgba(255,255,255,.09);--red:#ff3b4f;--pale:rgba(255,122,69,.14);--chip:#ffb08a;
+  --grad:linear-gradient(100deg,#ffcf7a 0%,#ff8a4c 38%,#ff4f7b 100%);--pic:radial-gradient(120% 120% at 30% 20%,rgba(139,108,255,.45),rgba(255,122,69,.25) 55%,#16161d);
+  --hero:linear-gradient(160deg,#ffb070,#ff7a45 50%,#ec4f2a);--hero-sh:0 0 140px -20px rgba(255,122,69,.8),0 50px 80px -30px rgba(0,0,0,.8)}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:1080px;height:1920px;overflow:hidden;background:#fdfdfd}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
 body{font-family:Inter,sans-serif;color:var(--ink);font-optical-sizing:auto;-webkit-font-smoothing:antialiased;letter-spacing:-.015em}
-#app{position:absolute;inset:0;overflow:hidden;background:#fdfdfd}
+#app{position:absolute;inset:0;overflow:hidden;background:var(--bg)}
+[data-theme=light] .dk,[data-theme=dark] .lt{display:none!important}
+/* ---------- background: light = dot grid + soft glow ---------- */
 .dots{position:absolute;inset:-60px;background-image:radial-gradient(circle,#d9dee8 1.7px,transparent 2.2px);background-size:40px 40px}
 .glow{position:absolute;left:-200px;top:300px;width:1480px;height:1300px;background:radial-gradient(closest-side,rgba(37,99,235,.075),transparent)}
-#blue{position:absolute;inset:0;background:radial-gradient(1200px 1200px at 50% 48%,#3b78ff,#2563eb 55%,#1a4fd0);}
-#blue .dots{background-image:radial-gradient(circle,rgba(255,255,255,.2) 1.7px,transparent 2.2px)}
+/* ---------- background: dark = mood light, floor grid, dust, vignette ---------- */
+#bg{position:absolute;inset:0;overflow:hidden}
+.aur{position:absolute;border-radius:50%;width:1500px;height:1500px;left:50%;top:50%;margin:-750px 0 0 -750px;mix-blend-mode:screen}
+#floor{position:absolute;left:-1400px;right:-1400px;top:1330px;height:900px;perspective:620px;perspective-origin:50% 0;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 70%,transparent);mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 70%,transparent)}
+#floor .grid{position:absolute;left:0;right:0;top:0;height:3000px;transform-origin:50% 0;transform:rotateX(76deg);
+  background-image:linear-gradient(rgba(255,255,255,.11) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.11) 2px,transparent 2px);background-size:140px 140px}
+#horizon{position:absolute;left:-200px;right:-200px;top:1250px;height:200px;border-radius:50%;filter:blur(50px)}
+.dust{position:absolute;left:0;top:0;border-radius:50%;background:#ffe9dc}
+#vig{position:absolute;inset:0;background:radial-gradient(130% 90% at 50% 48%,transparent 52%,rgba(0,0,0,.72) 100%)}
+/* ---------- the climax world (#blue): light = royal blue, dark = Claude orange with turning light rays ---------- */
+#blue{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+[data-theme=light] #blue{background:radial-gradient(1200px 1200px at 50% 48%,#3b78ff,#2563eb 55%,#1a4fd0)}
+[data-theme=dark] #blue{background:radial-gradient(1100px 1300px at 50% 46%,#ffb070 0%,#ff7a45 38%,#e2522a 72%,#9e2f12 100%)}
+#blue .dots{background-image:radial-gradient(circle,rgba(255,255,255,.18) 1.7px,transparent 2.2px)}
+#blue .rays{position:absolute;left:50%;top:46%;width:3400px;height:3400px;margin:-1700px 0 0 -1700px;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.13) 0 5deg,transparent 5deg 15deg);
+  -webkit-mask-image:radial-gradient(closest-side,#000 10%,transparent 70%);mask-image:radial-gradient(closest-side,#000 10%,transparent 70%)}
 .a{position:absolute;left:0;top:0;transform-origin:50% 50%;will-change:transform}
+#cam{position:absolute;inset:0;transform-origin:50% 62%}
 .scene{position:absolute;inset:0;perspective:2000px;visibility:hidden}
 #gl{position:absolute;inset:0;pointer-events:none}
-/* headline */
+#heads{position:absolute;inset:0}
+#flash{position:absolute;inset:0;pointer-events:none;opacity:0}
+[data-theme=dark] #flash{mix-blend-mode:screen}
+/* ---------- headline ---------- */
 .h{position:absolute;left:0;width:1080px;text-align:center;font-weight:800;font-size:100px;line-height:1.08;letter-spacing:-.05em;visibility:hidden}
 .h .l{display:block;white-space:nowrap}
 .h .w{display:inline-block;margin:0 .115em;position:relative}
-.h .b{color:var(--blue)} .h .r{color:var(--red)} .h.inv{color:#fff} .h.inv .b{color:#fff}
-.h .box{padding:0 .14em;color:var(--blue)}
-.h .bx{position:absolute;inset:-.02em -.06em -.04em;border:4px solid var(--blue);border-radius:14px;transform-origin:0 50%}
+.h .b{color:var(--acc)} .h .r{color:var(--red)} .h.hot .b{color:var(--red)}
+.h.inv{color:#fff} .h.inv .b{color:#fff}
+[data-theme=dark] .h{color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.55)}
+[data-theme=dark] .h .b{background:var(--grad);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;padding:0 .04em;margin:0 .075em}
+[data-theme=dark] .h .r{text-shadow:0 0 50px rgba(255,59,79,.55)}
+[data-theme=dark] .h.hot .b{background:none;color:var(--red);-webkit-background-clip:border-box;background-clip:border-box}
+[data-theme=dark] .h.inv{text-shadow:0 8px 30px rgba(120,30,0,.35)}
+[data-theme=dark] .h.inv .b{background:none;color:#1c0b04;-webkit-background-clip:border-box;background-clip:border-box}
+.h .box{padding:0 .14em;color:var(--acc)}
+.h .bx{position:absolute;inset:-.02em -.06em -.04em;border:4px solid var(--acc);border-radius:14px;transform-origin:0 50%}
 .h .strike{position:absolute;left:-.05em;right:-.05em;top:56%;height:12px;border-radius:6px;background:var(--red);transform-origin:0 50%}
-/* cards */
-.card{background:#fff;border-radius:40px;box-shadow:0 0 0 1.5px rgba(17,24,39,.05),0 2px 4px rgba(17,24,39,.04),0 18px 36px -10px rgba(17,24,39,.12),0 60px 90px -30px rgba(17,24,39,.18)}
+.acc{color:var(--acc)}
+[data-theme=dark] .acc{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* ---------- cards ---------- */
+.card{position:relative;background:#fff;border-radius:40px;box-shadow:0 0 0 1.5px rgba(17,24,39,.05),0 2px 4px rgba(17,24,39,.04),0 18px 36px -10px rgba(17,24,39,.12),0 60px 90px -30px rgba(17,24,39,.18)}
+[data-theme=dark] .card{color:var(--ink);background:linear-gradient(180deg,rgba(40,39,50,.94),rgba(17,17,24,.96));
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.16),inset 0 0 0 1.5px rgba(255,255,255,.07),0 40px 80px -24px rgba(0,0,0,.85),0 0 110px -30px var(--cg,rgba(255,122,69,.5))}
+[data-theme=dark] .card.light{background:linear-gradient(180deg,#fff,#f4f2f0);color:#16161d;box-shadow:inset 0 1.5px 0 #fff,0 40px 80px -24px rgba(80,20,0,.55)}
+/* a light sheen sweeps across a card as it lands (card() drives --sh) */
+.card::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(37,99,235,.07) 50%,transparent 62%);background-size:300% 100%;background-position:calc(100% - var(--sh,0) * 100%) 0;opacity:var(--sho,0)}
+[data-theme=dark] .card::after{background-image:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.16) 50%,transparent 62%)}
 .mono{font-family:Mono,monospace;letter-spacing:-.03em}
 .ic{display:flex;align-items:center;justify-content:center;border-radius:20px;color:#fff;background:linear-gradient(160deg,#4a82f7,#2563eb 60%,#1d52cf);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 8px 18px -6px rgba(37,99,235,.55)}
 .ic svg{width:56%;height:56%;stroke-width:2.1}
 .ic.k{background:linear-gradient(160deg,#3a3d45,#16181d);box-shadow:inset 0 2px 0 rgba(255,255,255,.2),0 8px 18px -6px rgba(0,0,0,.45)}
 .ic.o{background:linear-gradient(160deg,#f7925f,#ec6f3c 60%,#d95a27);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 8px 18px -6px rgba(236,111,60,.55)}
-.chip{display:inline-flex;align-items:center;gap:12px;border-radius:99px;padding:12px 26px;font-weight:650;font-size:30px;background:var(--pale);color:var(--blue);white-space:nowrap}
-.chip.g{background:#f1f2f5;color:#444a55}.chip.k{background:#16181d;color:#fff}.chip.s{background:var(--blue);color:#fff}
+[data-theme=dark] .ic{background:linear-gradient(160deg,#a58dff,#7652ff 60%,#5a36e6);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 10px 30px -8px rgba(118,82,255,.75)}
+[data-theme=dark] .ic.k{background:linear-gradient(160deg,#4a4a56,#22222b);box-shadow:inset 0 2px 0 rgba(255,255,255,.22),0 8px 18px -6px rgba(0,0,0,.6)}
+[data-theme=dark] .ic.o{background:linear-gradient(160deg,#ffae6e,#ff7a45 55%,#ec5a24);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 10px 30px -8px rgba(255,122,69,.8)}
+.chip{display:inline-flex;align-items:center;gap:12px;border-radius:99px;padding:12px 26px;font-weight:650;font-size:30px;background:var(--pale);color:var(--chip);white-space:nowrap}
+.chip.g{background:#f1f2f5;color:#444a55}.chip.k{background:#16181d;color:#fff}.chip.s{background:#2563eb;color:#fff}
 .chip.r{background:#fdeae7;color:var(--red)} .chip svg{width:30px;height:30px;stroke-width:2.6}
+[data-theme=dark] .chip{box-shadow:inset 0 0 0 1.5px rgba(255,122,69,.3)}
+[data-theme=dark] .chip.g{background:rgba(255,255,255,.07);color:#c9c7d4;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.08)}
+[data-theme=dark] .chip.k{background:#000}
+[data-theme=dark] .chip.s{background:linear-gradient(160deg,#ff9a5e,#ff6a3a);box-shadow:0 8px 24px -6px rgba(255,106,58,.7)}
+[data-theme=dark] .chip.r{background:rgba(255,59,79,.15);box-shadow:none}
 .tile{width:290px;height:290px;border-radius:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px}
 .tile .ic{width:128px;height:128px;border-radius:36px}
 .tile .n{font-size:27px;font-weight:600;white-space:nowrap;color:#2a2e36}
+[data-theme=dark] .tile .n{color:var(--ink)}
 .hd{display:flex;align-items:center;gap:20px;font-size:34px;font-weight:650}.hd .ic{width:66px;height:66px}
 .hd .sp{flex:1}
 .sh{border-radius:50%;background:radial-gradient(closest-side,rgba(17,24,39,.3),transparent)}
+[data-theme=dark] .sh{background:radial-gradient(closest-side,rgba(255,122,69,.35),transparent)}
+/* the keyword pill of the end card */
+.kw{background:linear-gradient(165deg,#3f7bff,#2563eb 55%,#1c50ce);box-shadow:inset 0 3px 0 rgba(255,255,255,.35),0 60px 90px -34px rgba(37,99,235,.75)}
+[data-theme=dark] .kw{background:linear-gradient(165deg,#ffb070,#ff7a45 50%,#ec4f2a);box-shadow:inset 0 3px 0 rgba(255,255,255,.4),0 0 0 3px rgba(255,255,255,.12),0 60px 120px -30px rgba(255,106,58,.9),0 0 160px -20px rgba(255,122,69,.7)}
+[data-theme=dark] .av{box-shadow:0 0 0 3px #101016,0 0 0 5px rgba(255,122,69,.8)}
+/* a glowing line (prompt → result) */
+.beam{border-radius:4px;background:linear-gradient(180deg,rgba(37,99,235,0),#2563eb);transform-origin:50% 0}
+[data-theme=dark] .beam{background:linear-gradient(180deg,rgba(255,180,120,0),#ffb47a 40%,#ff7a45);box-shadow:0 0 18px 4px rgba(255,122,69,.6)}
 </style></head><body><div id="app">
-<div class="dots" id="bgdots"></div><div class="glow" id="glow"></div>
-<div id="blue"><div class="dots"></div></div>
-<div id="stage"></div><canvas id="gl" width="1080" height="1920"></canvas><div id="front"></div><div id="heads"></div>
+<div id="bg"><div class="dots lt" id="bgdots"></div><div class="glow lt" id="glow"></div>
+  <div class="aur dk" id="aur1"></div><div class="aur dk" id="aur2"></div><div class="dk" id="horizon"></div><div class="dk" id="floor"><div class="grid"></div></div><div class="dk" id="dustL"></div><div class="dk" id="vig"></div></div>
+<div id="blue"><div class="rays dk"></div><div class="dots"></div></div>
+<div id="cam"><div id="stage"></div><canvas id="gl" width="1080" height="1920"></canvas><div id="front"></div></div>
+<div id="heads"></div><div id="flash"></div>
 </div><script type="module" src="/src/main.js"></script></body></html>

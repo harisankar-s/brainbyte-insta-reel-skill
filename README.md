@@ -18,17 +18,27 @@ so nothing is hand-edited and nothing needs a video editor.
 | Screenshots or pictures, if you want them | Shown inside animated cards |
 | A comment keyword and your handle | The "Comment KEYWORD" end card, with the DM you'll send |
 
-Before any animation is built, Claude shows you a beat sheet: each line, the words in blue, and what moves on screen. You agree on it
+Before any animation is built, Claude shows you a beat sheet: each line, the highlighted words, and what moves on screen. You agree on it
 first, then it gets animated.
 
 ## The style
 
-- **The headline is the caption.** Words fade in from a blur at the moment they're spoken. Key words turn blue, names get a box drawn
+Pick one of two looks for each reel (Claude asks):
+
+| light | dark |
+|---|---|
+| White dotted page, royal blue accent, soft white cards. Calm and clean. | A night studio: orange and violet light, glass cards, a floor grid, an orange light-ray reveal. More cinematic. |
+
+Both looks share the same motion:
+
+- **The headline is the caption.** Words fade in from a blur at the moment they're spoken. Key words pop in the accent colour, names get a box drawn
   round them, and mistakes or "um"s get struck through in red.
 - **Each line is acted out.** "Like buying Bitcoin in 2010" flips a 3D coin and rolls the year back. "Cuts the silences" cuts a live
   waveform.
-- **No hard cuts.** Cards spring in with a tilt and blur away, and objects move or change shape into the next scene.
-- **One big moment.** The screen wipes to blue for the most surprising number, and a bar climbs past the others.
+- **No hard cuts.** Cards spring in with a tilt and blur away, the camera rushes into each new scene, and objects move or change
+  shape into the next scene. Big lines land with a screen shake and a flash.
+- **One big moment.** The screen wipes to blue (or to orange light rays in the dark look) for the most surprising number or the
+  reveal.
 - **Sound on every move.** Whooshes, pops, ticks, thuds and dings, all made by code, so there's nothing to license.
 
 The full rules (colours, sizes, timings) are in [style.md](skills/instagram-reel/references/style.md).
