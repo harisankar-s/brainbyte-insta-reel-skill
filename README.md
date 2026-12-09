@@ -23,13 +23,13 @@ first, then it gets animated.
 
 ## The style
 
-Pick one of two looks for each reel (Claude asks):
+Pick one of three looks for each reel (Claude asks):
 
-| light | dark |
-|---|---|
-| White dotted page, royal blue accent, soft white cards. Calm and clean. | A night studio: orange and violet light, glass cards, a floor grid, an orange light-ray reveal. More cinematic. |
+| light | dark | blackline |
+|---|---|---|
+| White dotted page, royal blue accent, soft white cards. Calm and clean. | A night studio: orange and violet light, glass cards, a floor grid, an orange light-ray reveal. More cinematic. | Pure black, glossy 3D objects, full-screen word slams, a live system HUD. For technical explainers. |
 
-Both looks share the same motion:
+Light and dark share the same motion:
 
 - **The headline is the caption.** Words fade in from a blur at the moment they're spoken. Key words pop in the accent colour, names get a box drawn
   round them, and mistakes or "um"s get struck through in red.
@@ -42,6 +42,23 @@ Both looks share the same motion:
 - **Sound on every move.** Whooshes, pops, ticks, thuds and dings, all made by code, so there's nothing to license.
 
 The full rules (colours, sizes, timings) are in [style.md](skills/instagram-reel/references/style.md).
+
+### Blackline
+
+![Frames from a blackline reel](examples/blackline-preview.png)
+
+Made for explainers people should understand with the sound off (system design, "A vs B vs C vs D"):
+
+- **A hook that stops the scroll.** Each key term slams in across the whole screen, letter by letter, with a 3D object under it that
+  acts it out. Then the four shapes shuffle with scrambled labels, snap back in order, and one object slams in and breaks into four.
+- **One object tells the story.** A glossy 3D database grows, slices into partitions, clones into replicas, splits into shards that
+  fly to their regions, and lines up into a cluster, instead of cutting between pictures.
+- **A live HUD**: status light, story clock, a step tracker and one live metric, so the viewer always knows where the story is.
+- **Captions at the bottom** that light up word by word, with the key terms in orange.
+- **A white follow card**: your photo, a blue verified tick, a Follow button that a cursor taps, and a 3D mascot that drops onto the
+  corner.
+
+The rules are in [blackline.md](skills/instagram-reel/references/blackline.md).
 
 ## Install
 
@@ -69,6 +86,7 @@ Copy `skills/instagram-reel` into `~/.claude/skills/`. Claude finds it in your n
 - "Make a reel from voice.mp3. Here's the script I read."
 - "Animate this voiceover. Comment keyword is GUIDE, my handle is @me."
 - "Turn this script into a Short like my last reel."
+- "Make a blackline explainer from voice.mp3 about caching vs CDNs."
 
 ## Autopilot
 

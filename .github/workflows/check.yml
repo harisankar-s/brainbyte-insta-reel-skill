@@ -18,7 +18,9 @@ jobs:
           python3 -m py_compile skills/instagram-reel/scripts/transcribe.py
           for f in skills/instagram-reel/template/*.mjs; do node --check "$f"; done
           for f in skills/instagram-reel/template/src/*.js; do node --input-type=module --check < "$f"; done
-          python3 -c "import json;json.load(open('.claude-plugin/marketplace.json'));json.load(open('skills/instagram-reel/template/src/sfx.json'))"
+          for f in skills/instagram-reel/template/blackline/*.js skills/instagram-reel/references/example-blackline/*.js; do node --input-type=module --check < "$f"; done
+          python3 -m py_compile skills/instagram-reel/references/example-blackline/sfx-cues.py
+          python3 -c "import json;json.load(open('.claude-plugin/marketplace.json'));json.load(open('skills/instagram-reel/template/src/sfx.json'));json.load(open('skills/instagram-reel/template/blackline/sfx.json'))"
       - name: Skill has a name and description
         run: |
           head -12 skills/instagram-reel/SKILL.md | grep -q '^name: instagram-reel'

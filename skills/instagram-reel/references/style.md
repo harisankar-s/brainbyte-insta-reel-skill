@@ -1,12 +1,15 @@
 # The look and the motion
 
-There are two looks that share one grammar (type, headline, motion, camera). Pick one per reel and keep to its numbers; they are what
+There are two looks that share one grammar (type, headline, motion, camera), plus blackline, which has its own. Pick one per reel and keep to its numbers; they are what
 makes a new reel feel like the same channel.
 
 | look | what it is | pick it for |
 |---|---|---|
 | **light** | white dotted page, royal blue accent, soft white cards. The original look (`references/example/`) | calm explainers, tutorials, a brand that is white and blue |
 | **dark** | night studio: ink stage lit by orange and violet light, glass cards, a floor grid, an orange light-ray climax (`references/example-dark/`) | launches, AI and tech, big reveals; it stands out in a bright feed |
+| **blackline** | pure black, glossy ceramic 3D objects that change shape through the story, full-screen word slams, a live HUD, captions at the bottom, a white follow card (`references/example-blackline/`) | technical explainers where the picture must teach more than the voice: system design, "A vs B vs C" |
+
+Blackline has its own engine and rules: read `references/blackline.md` instead of the rest of this file for it.
 
 `new-reel.sh <folder> light|dark` sets it. To switch later, change `data-theme` on the `<html>` tag in `src/index.html`; the kit
 (`DARK`, `ACC` in kit.js) and the CSS follow it. Write scenes with the classes and variables (`.card`, `.ic`, `.chip`, `var(--acc)`,
