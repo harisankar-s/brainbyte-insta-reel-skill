@@ -2,7 +2,8 @@
 name: instagram-reel
 description: >
   Make a vertical motion-graphics reel (Instagram Reel, YouTube Short, TikTok) from a voiceover, in one fixed editing style with a
-  choice of two looks (light: white and blue; dark: a night studio lit in orange and violet): a kinetic headline that writes each
+  choice of three looks (light: white and blue; dark: a night studio lit in orange and violet; blackline: pure black with glossy 3D
+  objects, full-screen word slams and a live HUD, for technical explainers): a kinetic headline that writes each
   spoken word on screen as it is said, one animated card or 3D object per phrase that acts out the words, camera rushes and impacts,
   a circle-wipe climax with a stat or a reveal, a "Comment KEYWORD" end card, and synthesised sound effects on every move. Rendered from
   code (HTML, three.js, Puppeteer, ffmpeg) to a 1080x1920 MP4. Use this whenever someone wants a reel, short, explainer video,
@@ -13,10 +14,11 @@ description: >
 
 # Instagram reel
 
-You plan and animate; the bundled scripts handle timing, rendering and sound. The style is fixed, in one of two looks, light or dark:
-read `references/style.md` before the first reel in a conversation and keep to its numbers. `references/beats.md` is how to turn a
+You plan and animate; the bundled scripts handle timing, rendering and sound. The style is fixed, in one of three looks, light, dark
+or blackline: read `references/style.md` before the first reel in a conversation and keep to its numbers (for blackline, read
+`references/blackline.md` instead). `references/beats.md` is how to turn a
 script into scenes. Two finished reels show the style in use: `references/example/main.js` (light, the original) and
-`references/example-dark/main.js` (dark). When you need a scene the kit doesn't have (a waveform being cut, a tracker row, a
+`references/example-dark/main.js` (dark); `references/example-blackline/main.js` is a long blackline explainer. When you need a scene the kit doesn't have (a waveform being cut, a tracker row, a
 pipeline, a timeline, a phone, a Claude window, a "Nope." strike-out), copy the pattern from there.
 
 ## 1. Get the voiceover
@@ -30,6 +32,9 @@ Ask which look they want, unless they already said or their earlier reels show i
 - **light**: white dotted page, royal blue accent, white cards. Calm and clean; suits tutorials and explainers.
 - **dark**: a night studio, orange and violet light, glass cards, a floor grid, an orange light-ray climax. More cinematic; suits
   launches, AI and tech, big reveals.
+- **blackline**: pure black, glossy ceramic 3D objects that change shape through the story, full-screen word slams in the hook, a
+  live system HUD, captions at the bottom, a white follow card with a verified tick and a 3D mascot. Suits technical explainers that
+  should make sense with the sound off (system design, "A vs B vs C vs D"), and longer reels (1–3 minutes).
 
 If they don't mind, pick the one that fits the topic and say which you picked.
 
@@ -38,10 +43,11 @@ Check `node`, `ffmpeg` and Google Chrome are there. Ask before installing anythi
 ## 2. Start the project
 
 ```bash
-bash <this skill's folder>/scripts/new-reel.sh <folder> light    # or dark
+bash <this skill's folder>/scripts/new-reel.sh <folder> light    # or dark, or blackline
 ```
 
-To switch looks later, change `data-theme` on the `<html>` tag in `src/index.html`; everything else follows it.
+To switch between light and dark later, change `data-theme` on the `<html>` tag in `src/index.html`; everything else follows it.
+Blackline has its own engine (`src/bl.js`), so pick it at the start.
 
 Copy the voice to `<folder>/audio/voice.mp3`, then get word timings:
 
@@ -83,6 +89,13 @@ so render a sheet first to see the machine works, then replace it beat by beat:
 - Time everything from words: `W(i)`, `WE(i)`. Each scene's exit should end when the next headline starts.
 - Icons: lucide names in `ICONS` in `mkdata.mjs`; brand logos: simple-icons slugs in `BRANDS`. Re-run `node mkdata.mjs` after changes.
 - Pictures go in `src/img/` and are used with `im('name')`.
+
+**Blackline** works differently (`references/blackline.md`). Its `src/main.js` imports from `src/bl.js`, not kit.js:
+`slams()` (the hook's full-screen word slams, with a `form()` callback that draws the object acting out each word), `headlines()`
+(big word-by-word blocks), `D(i,{...})` (pooled glossy 3D cylinders placed by their base on screen), `discStack()`, `split4()`,
+`plinth()`, `stream()` / `leader()` / `corners()` (SVG packets and annotations), `ap()` (spring in, blur out), `captions()`,
+`camera()`, `followCard()` and `mascot()`, and `start(RUN, every)` to boot. Scenes are `SCN(a,b)` time windows. The draft runs with
+any voice; for the HUD, problem slabs, maps, replicas and clusters copy from `references/example-blackline/main.js`.
 
 Keep `seek(t)` pure: every frame is computed from `t` alone, with no state carried between frames. That is what lets the renderer
 draw frames out of order in parallel.
